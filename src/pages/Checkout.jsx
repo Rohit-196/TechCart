@@ -11,10 +11,11 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import OrderConfirmation from "../pages/OrderConfirmation";
 import { toast, Bounce } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const Checkout = () => {
+  const navigate = useNavigate();
   const { cartTotal, clearCart, cart } = useCart();
 
   const [deliveryDetails, setDeliveryDetails] = useState({
@@ -23,8 +24,6 @@ const Checkout = () => {
     city: "",
     zip: "",
   });
-
-  const [isConfirmed, setIsConfirmed] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -36,24 +35,23 @@ const Checkout = () => {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (cart.length === 0) return;
+  if (cart.length === 0) return;
 
-    toast.success("Order confirmed successfully!", {
-      position: "top-right",
-      autoClose: 3000,
-      theme: "colored",
-      transition: Bounce,
-    });
+  toast.success("Order confirmed successfully!", {
+    position: "top-right",
+    autoClose: 3000,
+    theme: "colored",
+    transition: Bounce,
+  });
 
-    clearCart();
-    setIsConfirmed(true);
-  };
+  clearCart();
 
-  if (isConfirmed) {
-    return <OrderConfirmation deliveryDetails={deliveryDetails} />;
-  }
+  navigate("/orderConfirmation", {
+    state: { deliveryDetails },
+  });
+};
 
   if (cart.length === 0) {
     return (

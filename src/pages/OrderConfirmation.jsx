@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import {
   CheckCircle2,
@@ -10,7 +10,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-const OrderConfirmation = ({ deliveryDetails }) => {
+const OrderConfirmation = () => {
+  const location = useLocation();
+  const deliveryDetails = location.state?.deliveryDetails;
   return (
     <div className="flex min-h-[85vh] items-center justify-center bg-slate-50 px-4 py-12 text-slate-900 transition-colors duration-300 dark:bg-[#0B0B0B] dark:text-white sm:px-6">
       <motion.div
